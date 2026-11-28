@@ -25,9 +25,9 @@ stages:
       size: 459
     params:
       params.yaml:
-        prepare.feature_set: basic
+        prepare.feature_set: full
     outs:
     - path: data/processed/gallstone.csv
       hash: md5
-      md5: ba2999db21e9987e3f1ed586770faf1b
-      size: 5183
+      md5: d498a90e92210846c4cb26732f132893
+      size: 55417

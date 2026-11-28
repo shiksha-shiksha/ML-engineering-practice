@@ -1,2 +1,2 @@
 prepare:
-  feature_set: basic
+  feature_set: full
