@@ -1,0 +1,33 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: uv run --locked python -m src.get_data
+    deps:
+    - path: src/get_data.py
+      hash: md5
+      md5: 6837131a9d610abd8755f72fc7323197
+      size: 476
+    outs:
+    - path: data/raw/gallstone.csv
+      hash: md5
+      md5: d498a90e92210846c4cb26732f132893
+      size: 55417
+  prepare_data:
+    cmd: uv run --locked python -m src.prepare_data
+    deps:
+    - path: data/raw/gallstone.csv
+      hash: md5
+      md5: d498a90e92210846c4cb26732f132893
+      size: 55417
+    - path: src/prepare_data.py
+      hash: md5
+      md5: cae4ca20a0f9ee28e53fb0a31ca063e0
+      size: 459
+    params:
+      params.yaml:
+        prepare.feature_set: basic
+    outs:
+    - path: data/processed/gallstone.csv
+      hash: md5
+      md5: ba2999db21e9987e3f1ed586770faf1b
+      size: 5183

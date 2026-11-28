@@ -3,9 +3,11 @@ name = "ml-eng-practice"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "dvc>=3.67.1",
     "joblib>=1.6.0",
     "kagglehub>=1.0.3",
     "pandas>=3.1.1",
+    "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
 ]
 
