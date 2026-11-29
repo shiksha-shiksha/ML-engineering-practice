@@ -17,7 +17,7 @@ You need python 3.11 and [uv](https://docs.astral.sh/uv/).
 Clone the repository:
 
 ```bash
-git clone git@github.com:hoshicasia/ML-engineering-practice.git
+git clone git@github.com:shiksha-shiksha/ML-engineering-practice.git
 cd ML-engineering-practice
 ```
 Install dependencies from the lock file:
@@ -29,6 +29,11 @@ Download data:
 
 ```bash
 uv run python -m src.get_data
+```
+Or download and prepare data with DVC:
+
+```bash
+uv run dvc repro
 ```
 
 The dataset will be saved to `data/raw/gallstone.csv`.
@@ -79,6 +84,20 @@ uv run pre-commit run --all-files
 uv run python -m src.train
 ```
 
+With DVC:
+
+```bash
+uv sync --locked
+uv run dvc repro
+uv run pre-commit run --all-files
+uv run python -m src.train
+```
+
+## Data versioning
+
+The project uses DVC for data versioning and preparation.
+
 ## Report
 
-You can find report showing execution results in reports/hw-1.md
+You can find report showing execution results in reports/hw-1.md.
+You can find report on DVC in reports/hw-2.md

@@ -119,3 +119,53 @@ cat params.yaml    (base)
 prepare:
   feature_set: full
 ```
+
+### Reproducibility
+
+```bash
+git clone https://github.com/shiksha-shiksha/ML-engineering-practice.git ML-engineering-practice-repro
+cd ML-engineering-practice-repro
+git checkout data-v2
+uv sync --locked
+```
+
+Check that the datasets are missing:
+
+```bash
+$ ls data/raw/
+ls: cannot access 'data/raw/': No such file or directory
+
+$ ls data/processed/
+```
+
+Run the DVC pipeline without pulling data from the remote:
+
+```bash
+$ uv run dvc repro --force --no-run-cache
+
+Running stage 'get_data':
+> uv run --locked python -m src.get_data
+Dataset successfully downloaded to data/raw/gallstone.csv
+
+Running stage 'prepare_data':
+> uv run --locked python -m src.prepare_data
+Use `dvc push` to send your updates to remote storage.
+```
+
+Check the generated datasets:
+
+```bash
+$ ls data/raw/
+gallstone.csv
+
+$ ls data/processed/
+gallstone.csv
+```
+
+Check the DVC status:
+
+```bash
+$ uv run dvc status
+Data and pipelines are up to date.
+```
+
