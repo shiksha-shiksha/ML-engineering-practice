@@ -22,6 +22,8 @@ uv run python src/train.py --all-experiments
 uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
+![Output of train.py --all-experiments](images/hw-3/train-run-output.png)
+
 ### Runs
 
 ![MLflow runs](images/hw-3/runs.png)
