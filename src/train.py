@@ -68,7 +68,7 @@ def train(n_estimators, max_depth, run_name):
 
         with TemporaryDirectory() as tmp:
             model_path = Path(tmp) / "model"
-            mlflow.sklearn.save_model(model, str(model_path))
+            mlflow.sklearn.save_model(model, str(model_path), serialization_format="cloudpickle")
             mlflow.log_artifacts(str(model_path), artifact_path="model")
 
         print(f"\nRun: {run_name}")
