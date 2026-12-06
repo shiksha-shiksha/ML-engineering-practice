@@ -8,3 +8,9 @@ artifacts/*
 .env.*
 
 .ruff_cache/
+
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
+
