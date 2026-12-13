@@ -6,12 +6,37 @@ stages:
     outs:
       - data/raw/gallstone.csv
 
-  prepare_data:
-    cmd: uv run --locked python -m src.prepare_data
+  prepare:
+    cmd: uv run --locked python -m src.prepare
     deps:
-      - src/prepare_data.py
+      - src/prepare.py
       - data/raw/gallstone.csv
     params:
-      - prepare.feature_set
+      - prepare
     outs:
-      - data/processed/gallstone.csv
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: uv run --locked python -m src.train
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+    params:
+      - prepare.target
+      - train
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - models/model.joblib
+      - data/processed/test.csv
+    params:
+      - prepare
+      - train
+    metrics:
+      - reports/metrics.json:
+          cache: false

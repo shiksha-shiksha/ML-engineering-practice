@@ -31,3 +31,84 @@ stages:
       hash: md5
       md5: d498a90e92210846c4cb26732f132893
       size: 55417
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+    - path: data/raw/gallstone.csv
+      hash: md5
+      md5: d498a90e92210846c4cb26732f132893
+      size: 55417
+    - path: src/prepare.py
+      hash: md5
+      md5: 9c63ed0fd26facb922ad15636284543a
+      size: 731
+    params:
+      params.yaml:
+        prepare:
+          target: Gallstone Status
+          feature_set: full
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 1fa70ee88839a41deaf7bf8f2f972292
+      size: 11823
+    - path: data/processed/train.csv
+      hash: md5
+      md5: de4a9bfb0b1f000e128771e777a2f60f
+      size: 44430
+  train:
+    cmd: uv run --locked python -m src.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: de4a9bfb0b1f000e128771e777a2f60f
+      size: 44430
+    - path: src/train.py
+      hash: md5
+      md5: 4a794b806041e75a95fab979dc13d1c0
+      size: 679
+    params:
+      params.yaml:
+        prepare.target: Gallstone Status
+        train:
+          n_estimators: 100
+          max_depth:
+          random_state: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 8fc30d3809d4f9f816e815236350925c
+      size: 646137
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 1fa70ee88839a41deaf7bf8f2f972292
+      size: 11823
+    - path: models/model.joblib
+      hash: md5
+      md5: 8fc30d3809d4f9f816e815236350925c
+      size: 646137
+    - path: src/evaluate.py
+      hash: md5
+      md5: 6e0b2146d92841fd409cf5aa554643d4
+      size: 1404
+    params:
+      params.yaml:
+        prepare:
+          target: Gallstone Status
+          feature_set: full
+          test_size: 0.2
+          random_state: 42
+        train:
+          n_estimators: 100
+          max_depth:
+          random_state: 42
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: cc5341b73910efd6be7451cf9e14d43e
+      size: 58

@@ -59,19 +59,22 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-## Model training
+## Pipeline (DVC)
 
-To train the model:
+The DVC pipeline in `dvc.yaml` runs these stages:
+`get_data => prepare => train => evaluate`.
 
 ```bash
-uv run python -m src.train
+uv run dvc repro          
+uv run dvc dag          
+uv run dvc metrics show   
 ```
 
-The script trains a simple RF using and evaluates accuracy of predictions.
+The `evaluate` stage also logs each run (params, metrics, model) to MLflow:
 
-Outputs:
-- `artifacts/model.pkl` — trained model
-- `artifacts/metrics.json` — evaluation metrics
+```bash
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
 
 ## Reproducibility
 
@@ -79,25 +82,11 @@ To run the entire project from scratch:
 
 ```bash
 uv sync --locked
-uv run python -m src.get_data
-uv run pre-commit run --all-files
-uv run python -m src.train
-```
-
-With DVC:
-
-```bash
-uv sync --locked
 uv run dvc repro
 uv run pre-commit run --all-files
-uv run python -m src.train
 ```
 
 ## Data versioning
 
 The project uses DVC for data versioning and preparation.
 
-## Report
-
-You can find report showing execution results in reports/hw-1.md.
-You can find report on DVC in reports/hw-2.md
