@@ -28,6 +28,7 @@ metrics = {
 
 with open("reports/metrics.json", "w") as f:
     json.dump(metrics, f, indent=4)
+    f.write("\n")
 
 for name, value in metrics.items():
     print(f"{name}: {value:.4f}")

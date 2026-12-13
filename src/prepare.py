@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split
@@ -13,7 +14,9 @@ if params["feature_set"] == "basic":
     columns = ["Age", "Gender", "Height", "Weight", params["target"]]
     df = df[columns]
 
-train, test = train_test_split(df, test_size=params["test_size"], random_state=params["random_state"])
+train, test = train_test_split(
+    df, test_size=params["test_size"], random_state=params["random_state"]
+)
 output = Path("data/processed")
 output.mkdir(parents=True, exist_ok=True)
 train.to_csv(output / "train.csv", index=False)

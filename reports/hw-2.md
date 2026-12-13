@@ -168,4 +168,3 @@ Check the DVC status:
 $ uv run dvc status
 Data and pipelines are up to date.
 ```
-

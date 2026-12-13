@@ -65,9 +65,9 @@ The DVC pipeline in `dvc.yaml` runs these stages:
 `get_data => prepare => train => evaluate`.
 
 ```bash
-uv run dvc repro          
-uv run dvc dag          
-uv run dvc metrics show   
+uv run dvc repro
+uv run dvc dag
+uv run dvc metrics show
 ```
 
 The `evaluate` stage also logs each run (params, metrics, model) to MLflow:
@@ -89,4 +89,3 @@ uv run pre-commit run --all-files
 ## Data versioning
 
 The project uses DVC for data versioning and preparation.
-
