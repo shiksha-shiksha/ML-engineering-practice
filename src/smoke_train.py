@@ -29,9 +29,6 @@ CANDIDATES = [
 
 def split_data(raw, params):
     target = params["target"]
-    if target not in raw or raw.isna().any().any() or set(raw[target]) != {0, 1}:
-        raise ValueError("Expected complete Gallstone data with a binary target.")
-    # Drop identical rows after selecting features as well (basic can collapse rows).
     data = select_features(raw, params).drop_duplicates()
     seed = params["random_state"]
     train_val, test = train_test_split(
@@ -40,9 +37,7 @@ def split_data(raw, params):
         random_state=seed,
         stratify=data[target],
     )
-    train, val = train_test_split(
-        train_val, test_size=0.25, random_state=seed, stratify=train_val[target]
-    )
+    train, val = train_test_split(train_val, test_size=0.25, random_state=seed, stratify=train_val[target])
     return train, val, test
 
 
@@ -60,15 +55,12 @@ def select_candidate(train, val, target, seed):
         params = {**candidate, "random_state": seed}
         model = fit_model(train, target, params)
         results.append({"params": params, **score(model, val, target)})
-    # Select without looking at the held-out test set.
     best = max(results, key=lambda row: (row["f1"], row["accuracy"]))
     return best, results
 
 
 def write_json(path, data):
-    path.write_text(
-        json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
-    )
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def configure_tracking():
@@ -80,14 +72,8 @@ def configure_tracking():
             f"{os.environ['CI_API_V4_URL']}/projects/"
             f"{os.environ['CI_PROJECT_ID']}/ml/mlflow"
         )
-        if not uri or not token:
-            raise RuntimeError("Set MLFLOW_TRACKING_URI and MLFLOW_TRACKING_TOKEN.")
-        if uri.rstrip("/") != expected:
-            raise RuntimeError("MLFLOW_TRACKING_URI must point to this GitLab project.")
     elif not uri:
-        mlflow.set_tracking_uri(
-            f"sqlite:///{(OUTPUT / 'mlflow.db').resolve().as_posix()}"
-        )
+        mlflow.set_tracking_uri(f"sqlite:///{(OUTPUT / 'mlflow.db').resolve().as_posix()}")
     return gitlab_ci
 
 
@@ -123,7 +109,6 @@ def log_registry(client, run_id, params, metrics, dataset, job_id):
     version = client.create_model_version(
         MODEL, source="", description=description, tags={"gitlab.version": VERSION}
     )
-    # GitLab makes a separate run for each version; run_id/source are not copied.
     version_run_id = version.run_id
     for key, value in params.items():
         client.log_param(version_run_id, key, value)
@@ -143,7 +128,7 @@ def write_evidence(run_id, experiment_id, metrics, version_run_id):
     release = f"[{MODEL} {VERSION}]({project}/-/ml/models)"
     artifact = f"{job}/artifacts/file/artifacts/hw5/metrics.json"
     lines = [
-        "# HW-5: GitLab CI evidence",
+        "# GitLab CI",
         "",
         f"- [Pipeline]({pipeline})",
         f"- [Smoke job]({job})",

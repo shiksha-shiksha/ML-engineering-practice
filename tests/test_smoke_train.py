@@ -21,7 +21,6 @@ PARAMS = {
 
 
 def sample():
-    # Deliberately separable synthetic data, with unique rows.
     return pd.DataFrame(
         {
             "Age": range(20, 100),
