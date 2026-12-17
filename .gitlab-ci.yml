@@ -1,0 +1,49 @@
+image: python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+
+stages:
+  - checks
+  - train
+
+variables:
+  UV_LINK_MODE: copy
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+  KAGGLEHUB_CACHE: "$CI_PROJECT_DIR/.kaggle-cache"
+
+default:
+  cache:
+    key:
+      files:
+        - uv.lock
+    paths:
+      - .uv-cache/
+  before_script:
+    - python -m pip install --disable-pip-version-check uv==0.13.15
+    - uv sync --locked --python 3.12
+
+lint:
+  stage: checks
+  script:
+    - uv run --locked ruff check .
+    - uv run --locked ruff format --check .
+
+test:
+  stage: checks
+  script:
+    - uv run --locked python -m unittest discover -s tests -v
+
+smoke-train:
+  stage: train
+  needs:
+    - lint
+    - test
+  resource_group: hw5-model-registry
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - uv run --locked python -m src.get_data --version 2
+    - uv run --locked python -m src.smoke_train
+  artifacts:
+    paths:
+      - artifacts/hw5/metrics.json
+      - artifacts/hw5/evidence.md
+    expire_in: 30 days

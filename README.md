@@ -89,3 +89,16 @@ uv run pre-commit run --all-files
 ## Data versioning
 
 The project uses DVC for data versioning and preparation.
+
+## GitLab CI
+
+To run the checks and training locally:
+
+```bash
+uv sync --locked --python 3.12
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python -m src.get_data --version 2
+uv run --locked python -m src.smoke_train
+```
