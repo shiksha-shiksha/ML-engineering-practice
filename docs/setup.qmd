@@ -1,0 +1,34 @@
+---
+title: Getting started
+---
+
+You need Git, Python 3.12 and [uv](https://docs.astral.sh/uv/). DVC and the other dependencies are installed from `uv.lock`. The first run needs internet access to download the dataset.
+
+## 1. Install dependencies
+
+```bash
+git clone https://github.com/shiksha-shiksha/ML-engineering-practice.git
+cd ML-engineering-practice
+uv sync --locked --python 3.12
+```
+
+## 2. Train the model
+
+```bash
+uv run --locked dvc repro
+uv run --locked dvc metrics show
+```
+
+DVC runs `get_data => prepare => train => evaluate`. The model is saved to `models/model.joblib`, and accuracy and F1 are saved to `reports/metrics.json`.
+
+The default settings are in `params.yaml`: full features, a 20% test split, seed 42 and 100 trees. This runs the default model.
+
+## 3. Build this site
+
+Install [Quarto](https://quarto.org/docs/download/) and run this from the repository root:
+
+```bash
+quarto render docs
+```
+
+Open `docs/_site/index.html` to view the result. The site uses saved results, so you don't need to train the model before building it.

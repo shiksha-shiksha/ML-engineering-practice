@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - setup.qmd
+    - results.qmd
+
+website:
+  title: "Gallstone Classification"
+  navbar:
+    background: "#0072B2"
+    foreground: "#ffffff"
+    left:
+      - href: index.qmd
+        text: Project & data
+      - href: setup.qmd
+        text: Getting started
+      - href: results.qmd
+        text: Results
+
+format:
+  html:
+    css: styles.css

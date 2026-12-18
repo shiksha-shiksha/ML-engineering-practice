@@ -1,0 +1,18 @@
+---
+title: Gallstone Classification
+---
+
+This is a small binary classification project. I used a random forest to predict **Gallstone Status** from tabular data. The target is 1 if gallstone disease was diagnosed and 0 otherwise.
+
+See the [setup instructions](setup.qmd) and [experiment results](results.qmd).
+
+## Dataset
+
+| | |
+|---|---|
+| **Observations** | 319 patients, 161 with gallstone disease |
+| **Features** | 38, including age, body composition and lab measurements |
+| **Task** | Binary classification |
+| **Source** | [Gallstone on Kaggle](https://www.kaggle.com/datasets/yasserhessein/gallstone) and [original data on UCI](https://archive.ics.uci.edu/dataset/1150/gallstone-1) |
+
+I used two feature sets in the project. `data-v1` has basic patient characteristics (age, gender, height and weight). `data-v2` uses the full set. The [HW-3 experiments](results.qmd) all use `data-v2`.

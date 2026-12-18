@@ -1,0 +1,21 @@
+---
+title: Results
+---
+
+I compared three random forest configurations on `data-v2` under the same conditions. In `baseline` and `limited_depth` I used 100 trees. For `more_trees`, I used 300. Only `limited_depth` had a depth limit (5).
+
+## HW-3 results
+
+| Run | Accuracy | F1 | Train accuracy |
+|---|---:|---:|---:|
+| baseline | 0.80 | 0.79 | 1.00 |
+| more_trees | **0.81** | **0.80** | 1.00 |
+| limited_depth | 0.78 | 0.77 | 0.96 |
+
+![Accuracy and F1 on the HW-3 test set for each random forest configuration.](figures/hw-3-scores.svg){fig-alt="Baseline: accuracy 0.80, F1 0.79. More trees: accuracy 0.81, F1 0.80. Limited depth: accuracy 0.78, F1 0.77."}
+
+## Conclusion
+
+Я выбрала `more_trees`: у него получились самые высокие accuracy и F1. Но на обучении accuracy равна 1.00, а на тесте 0.81. И разница с `baseline` всего 0.01. На таком маленьком датасете это вполне может быть шумом. Прежде чем говорить, что 300 деревьев лучше 100, я бы сравнила модели на кросс-валидации.
+
+[Original HW-3 report](https://github.com/shiksha-shiksha/ML-engineering-practice/blob/main/reports/hw-3.md)
