@@ -16,14 +16,12 @@ quarto render docs
 Output created: _site/index.html
 ```
 
-Проверила сборку в отдельной папке, где были только исходники сайта. Для сборки не понадобились ни данные, ни обученная модель.
+Проверяла сборку в отдельной папке, работает.
 
 ## 2. Result
 
 [Открыть сайт](https://shiksha-shiksha.github.io/ML-engineering-practice/)
 
-На сайте три страницы: **Project & data**, **Getting started** и **Results**. В Results перенесла таблицу из ДЗ 3 и добавила график accuracy и F1. Все три страницы доступны из меню.
+На сайте всего три страницы: **Project & data**, **Getting started** и **Results**. В Results перенесла таблицу из ДЗ 3 и добавила график accuracy и F1. 
 
 ![Главная страница сайта Gallstone Classification](images/hw-6/home.png)
-
-Команды из Getting started тоже проверила в чистом клоне: DVC скачал данные и сохранил модель в `models/model.joblib`.
