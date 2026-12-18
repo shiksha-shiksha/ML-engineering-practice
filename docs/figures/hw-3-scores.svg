@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="445" viewBox="0 0 900 445" role="img" aria-labelledby="title desc">
+<title id="title">Test accuracy and F1 by RF configuration</title>
+<desc id="desc">Baseline: accuracy 0.80, F1 0.79. More trees: accuracy 0.81, F1 0.80. Limited depth: accuracy 0.78, F1 0.77. Bars start at zero.</desc>
+<rect x="1" y="1" width="898" height="443" rx="16" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+<g font-family="system-ui, Arial, sans-serif" fill="#000000">
+<text x="36" y="54" font-size="26" font-weight="650">Test accuracy and F1</text>
+<text x="36" y="82" font-size="15" fill="#404040">Random forest (HW-3, same test split)</text>
+<rect x="660" y="38" width="17" height="15" rx="3" fill="#0072B2"/><text x="686" y="51" font-size="15">Accuracy</text>
+<rect x="775" y="38" width="17" height="15" rx="3" fill="#D55E00"/><text x="801" y="51" font-size="15">F1</text>
+<path d="M197 107v260" stroke="#777777"/><text x="197" y="390" text-anchor="middle" font-size="14">0.0</text>
+<path d="M321 107v260" stroke="#e1e1e1"/><text x="321" y="390" text-anchor="middle" font-size="14">0.2</text>
+<path d="M445 107v260" stroke="#e1e1e1"/><text x="445" y="390" text-anchor="middle" font-size="14">0.4</text>
+<path d="M569 107v260" stroke="#e1e1e1"/><text x="569" y="390" text-anchor="middle" font-size="14">0.6</text>
+<path d="M693 107v260" stroke="#e1e1e1"/><text x="693" y="390" text-anchor="middle" font-size="14">0.8</text>
+<path d="M817 107v260" stroke="#e1e1e1"/><text x="817" y="390" text-anchor="middle" font-size="14">1.0</text>
+<text x="36" y="154" font-size="17" font-family="ui-monospace, monospace">baseline</text>
+<rect x="197" y="126" width="496" height="20" rx="4" fill="#0072B2"/><text x="703" y="141" font-size="14" font-weight="650">0.80</text>
+<rect x="197" y="152" width="489.8" height="20" rx="4" fill="#D55E00"/><text x="696.8" y="167" font-size="14" font-weight="650">0.79</text>
+<text x="36" y="240" font-size="17" font-family="ui-monospace, monospace">more_trees</text>
+<rect x="197" y="212" width="502.20000000000005" height="20" rx="4" fill="#0072B2"/><text x="709.2" y="227" font-size="14" font-weight="650">0.81</text>
+<rect x="197" y="238" width="496" height="20" rx="4" fill="#D55E00"/><text x="703" y="253" font-size="14" font-weight="650">0.80</text>
+<text x="36" y="326" font-size="17" font-family="ui-monospace, monospace">limited_depth</text>
+<rect x="197" y="298" width="483.6" height="20" rx="4" fill="#0072B2"/><text x="690.6" y="313" font-size="14" font-weight="650">0.78</text>
+<rect x="197" y="324" width="477.40000000000003" height="20" rx="4" fill="#D55E00"/><text x="684.4000000000001" y="339" font-size="14" font-weight="650">0.77</text>
+<text x="507" y="422" text-anchor="middle" font-size="15">Score on the test set (0–1)</text>
+</g>
+</svg>
