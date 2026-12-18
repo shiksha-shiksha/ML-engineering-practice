@@ -104,6 +104,8 @@ The project uses DVC for data versioning and preparation.
 
 ## GitLab CI
 
+[GitLab project](https://gitlab.com/shiksha-shiksha-group/ML-engineering-practice)
+
 To run the checks and training locally:
 
 ```bash
