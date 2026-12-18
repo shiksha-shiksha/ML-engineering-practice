@@ -20,7 +20,7 @@ Output created: _site/index.html
 
 ## 2. Result
 
-[Открыть сайт после сборки](../docs/_site/index.html)
+[Открыть сайт](https://shiksha-shiksha.github.io/ML-engineering-practice/)
 
 На сайте три страницы: **Project & data**, **Getting started** и **Results**. В Results перенесла таблицу из ДЗ 3 и добавила график accuracy и F1. Все три страницы доступны из меню.
 
