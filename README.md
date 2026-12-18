@@ -11,9 +11,10 @@ Build the site from the repository root:
 quarto render docs
 ```
 
+[Open the website](https://shiksha-shiksha.github.io/ML-engineering-practice/)
+
 ![Homepage](reports/images/hw-6/home.png)
 
-[Example of compiled website file](index.html)
 ## Dataset
 
 - **Name:** Gallstone
