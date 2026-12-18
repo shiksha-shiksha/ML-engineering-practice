@@ -13,6 +13,7 @@ quarto render docs
 
 ![Homepage](reports/images/hw-6/home.png)
 
+[Example of compiled website file](index.html)
 ## Dataset
 
 - **Name:** Gallstone
