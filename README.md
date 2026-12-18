@@ -11,8 +11,6 @@ Build the site from the repository root:
 quarto render docs
 ```
 
-[Open the website after](docs/_site/index.html)
-
 ![Homepage](reports/images/hw-6/home.png)
 
 ## Dataset
