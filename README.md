@@ -3,12 +3,24 @@
 This project showcases training of a simple RF model to predict gallstone disease on table data.
 Dataset concists of medical measurements and binary disease outcome, which is used as a target.
 
+## Project website
+
+Build the site from the repository root:
+
+```bash
+quarto render docs
+```
+
+[Open the website after](docs/_site/index.html)
+
+![Homepage](reports/images/hw-6/home.png)
+
 ## Dataset
 
 - **Name:** Gallstone
 - **Source:** Kaggle [`yasserhessein/gallstone`](https://www.kaggle.com/datasets/yasserhessein/gallstone)
 - **License (Kaggle):** CC BY-NC-SA 4.0
-- **Original:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/1150/gallstone-1) (CC BY 4.0); Esen et al. (2024), https://doi.org/10.1097/md.0000000000037258
+- **Original:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/1150/gallstone-1) (CC BY 4.0). Esen et al. (2024), https://doi.org/10.1097/md.0000000000037258
 
 ## Getting started & Installation
 
